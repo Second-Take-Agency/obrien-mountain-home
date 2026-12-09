@@ -4,6 +4,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import CTASection from '@/components/CTASection';
+import ContactForm from '@/components/ContactForm';
 import { Button } from '@/components/ui/button';
 import GoogleReviews from '@/components/GoogleReviews';
 import { locations } from '@/data/locations';
@@ -40,6 +41,13 @@ const LocationPage = () => {
     ),
   ].slice(0, 3);
 
+  /* Search titles: SEO appends " | O'Brien Mountain Home" (24 chars), so the page part
+     stays at 41 or less to keep the whole title under ~65 and uncut in Google. The two
+     longest place names drop "Decks" from the title only; the H1 still says it. */
+  const city = location.name.replace(/, CA$/, '').replace('Northern California', 'Northern CA');
+  const fullSeoTitle = `${city} Siding, Decks & Fire Hardening`;
+  const seoTitle = fullSeoTitle.length <= 41 ? fullSeoTitle : `${city} Siding & Fire Hardening`;
+
   // Merge location-specific FAQs with general FAQs (location-specific shown first)
   const locationFaqItems = location.faqs
     ? [...location.faqs.map(f => ({ question: f.q, answer: f.a })), ...faqs.slice(0, 3)]
@@ -61,7 +69,7 @@ const LocationPage = () => {
   return (
     <div className="min-h-screen bg-white">
       <SEO
-        title={`Siding, Decking & Fire Hardening in ${location.name}`}
+        title={seoTitle}
         /* Each location has hand-written, differentiated copy — use it instead of a
            templated sentence, so the 8 location pages stop sharing one description. */
         description={location.description}
@@ -268,6 +276,31 @@ const LocationPage = () => {
             </div>
           </section>
         )}
+
+        {/* Quote form, same as the service pages. Location pages had no form, so
+            visitors had to click through to /contact to ask for an estimate. */}
+        <section id="estimate" className="relative py-24 overflow-hidden">
+          <div className="absolute inset-0">
+            <img
+              src="https://vibe.filesafe.space/1777345871363473576/assets/477298a7-0d7b-4fac-bf07-cae2ba58f2cf.jpg"
+              alt={`Finished deck on a ${location.name} area home`}
+              className="w-full h-full object-cover"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-slate-950/85" />
+          </div>
+          <div className="container mx-auto px-4 max-w-4xl relative z-10">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
+                Request Your Free Estimate in {location.name.split(',')[0]}
+              </h2>
+              <p className="text-slate-300 text-lg">Tell us about your project and we'll help you figure out the best next step.</p>
+            </div>
+            <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
+              <ContactForm defaultLocation={location.slug === "northern-california" ? "" : location.name} />
+            </div>
+          </div>
+        </section>
 
         <FAQ items={locationFaqItems} title={`Local FAQ for ${location.name.split(',')[0]}`} />
 

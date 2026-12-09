@@ -139,7 +139,7 @@ const ResidentialSiding = () => {
   return (
     <div className="min-h-screen bg-white">
       <SEO
-        title="Residential Siding Contractor in Redding, CA"
+        title="Home Siding Contractor in Redding, CA"
         description="Upgrade your home with residential siding installation and repair from O'Brien Mountain Home in Redding and Northern California."
         canonical="/services/residential-siding"
         schema={[residentialSidingServiceSchema, residentialSidingFaqSchema, residentialSidingBreadcrumbSchema]}

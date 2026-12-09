@@ -118,13 +118,27 @@ const WEBSITE_SCHEMA = {
 
 const homepageSchemas = [LOCAL_BUSINESS_SCHEMA, FAQ_PAGE_SCHEMA, ORGANIZATION_SCHEMA, WEBSITE_SCHEMA];
 
+// The 5.7 MB hero clip only loads on tablet/desktop widths with no data-saver and
+// no reduced-motion preference. On phones the poster frame alone is the hero:
+// PageSpeed (mobile) measured LCP at 15.1 s while the clip downloaded.
+const shouldPlayHeroVideo = () => {
+  if (typeof window === 'undefined') return false;
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  return (
+    window.matchMedia('(min-width: 768px)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    !saveData
+  );
+};
+
 const Index = () => {
   const heroVideoRef = useParallax<HTMLVideoElement>(0.35);
+  const [playHeroVideo] = useState(shouldPlayHeroVideo);
 
   // Respect prefers-reduced-motion: hold on the poster frame instead of looping video.
   React.useEffect(() => {
     const el = heroVideoRef.current;
-    if (!el) return;
+    if (!el || !playHeroVideo) return;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const apply = () => {
       if (mq.matches) el.pause();
@@ -133,7 +147,7 @@ const Index = () => {
     apply();
     mq.addEventListener('change', apply);
     return () => mq.removeEventListener('change', apply);
-  }, [heroVideoRef]);
+  }, [heroVideoRef, playHeroVideo]);
   const [optInData, setOptInData] = useState({ name: '', email: '', phone: '', service: '' });
   const [optInSubmitted, setOptInSubmitted] = useState(false);
   const [optInLoading, setOptInLoading] = useState(false);
@@ -176,14 +190,15 @@ const Index = () => {
               ref={heroVideoRef}
               className="w-full h-full object-cover scale-110 origin-center will-change-transform"
               poster={HERO_POSTER}
-              autoPlay
+              autoPlay={playHeroVideo}
               muted
               loop
               playsInline
               preload="none"
               aria-label="Siding, decking, and fire hardening work across Northern California"
             >
-              <source src="/videos/hero.mp4" type="video/mp4" />
+              {/* No source on phones: the video element just shows its poster. */}
+              {playHeroVideo && <source src="/videos/hero.mp4" type="video/mp4" />}
             </video>
             {/* Strong layered overlay for text readability */}
             <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-slate-900/40" />
@@ -461,8 +476,7 @@ const Index = () => {
           <div className="absolute inset-0 z-0">
             <img
               src={OPTIN_BG}
-              /* Decorative: sits behind a heavy overlay as section background. */
-              alt=""
+              alt="Northern California mountain home exterior"
               className="w-full h-full object-cover"
               loading="lazy"
             />

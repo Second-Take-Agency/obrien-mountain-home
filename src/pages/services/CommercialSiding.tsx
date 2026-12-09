@@ -324,7 +324,7 @@ const CommercialSiding = () => {
   return (
     <div className="min-h-screen bg-white">
       <SEO
-        title="Commercial Siding Contractor in Redding, CA"
+        title="Commercial Siding Contractor, Redding CA"
         description="Licensed commercial siding installation and repair for property managers, general contractors, and business owners across Northern California. Fiber cement, metal, and vinyl. Call (530) 999-7495."
         canonical="/services/commercial-siding"
         schema={[schema, commercialBreadcrumbSchema]}

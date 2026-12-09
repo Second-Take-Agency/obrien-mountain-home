@@ -36,14 +36,19 @@ const formSchema = z.object({
   }),
 });
 
-const ContactForm = () => {
+interface ContactFormProps {
+  /** Pre-fills "Project location", e.g. on a city page. The visitor can still change it. */
+  defaultLocation?: string;
+}
+
+const ContactForm = ({ defaultLocation = "" }: ContactFormProps) => {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
       email: "",
       phone: "",
-      location: "",
+      location: defaultLocation,
       service: "",
       referral: "",
       message: "",

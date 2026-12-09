@@ -69,7 +69,7 @@ const PortfolioProject = () => {
   return (
     <div className="min-h-screen bg-white">
       <SEO
-        title={project.title}
+        title={project.seoTitle ?? project.title}
         description={project.solution}
         canonical={`/portfolio/${project.slug}`}
         image={project.image}

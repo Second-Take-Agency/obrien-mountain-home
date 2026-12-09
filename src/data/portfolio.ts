@@ -1,6 +1,8 @@
 export interface PortfolioProject {
   id: string;
   title: string;
+  /** Shorter title for Google results when `title` + " | O'Brien Mountain Home" would run past ~65 chars. */
+  seoTitle?: string;
   category: 'fire-hardening' | 'decking' | 'residential-siding' | 'commercial-siding';
   location: string;
   challenge: string;
@@ -35,6 +37,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: '2',
     title: 'Off-Grid Cabin Siding & Deck Rebuild in Red Bluff',
+    seoTitle: 'Off-Grid Cabin Siding & Deck, Red Bluff',
     category: 'residential-siding',
     location: 'Red Bluff, CA',
     challenge: 'An off-grid family cabin in the mountains outside Red Bluff — the spot this family gathers at — needed its siding and decking replaced with materials that could stand up to fire risk and years of hard use.',
@@ -69,6 +72,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: '5',
     title: 'Vacation Home Fire Hardening at Lake Almanor',
+    seoTitle: 'Lake Almanor Home Fire Hardening',
     category: 'fire-hardening',
     location: 'Lake Almanor, CA',
     challenge: 'A vacation home sitting in a wildfire risk zone was exposed at two of the most overlooked points on any house — gutters that clog with debris, and foundation vents that let embers straight underneath.',
@@ -91,6 +95,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: '8',
     title: 'Composite Deck & Steel Railing Build in Redding',
+    seoTitle: 'Composite Deck & Steel Railing, Redding',
     category: 'decking',
     location: 'Redding, CA',
     challenge: 'An old deck had reached the end of its life. The homeowner was confident he could rebuild it himself, but wanted a professional to handle it and know it was done right the first time.',
@@ -137,6 +142,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: '10',
     title: 'Elevated Steel-Frame Deck Rebuild in Redding',
+    seoTitle: 'Steel-Frame Deck Rebuild in Redding',
     category: 'decking',
     location: 'Redding, CA',
     challenge: 'An aging deck had worn past the point of being safe to use — and the homeowner wanted a rebuild solid enough to sit out with his morning coffee without a second thought.',
@@ -213,6 +219,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: '13',
     title: 'Trex Deck with Picture Frame Border in Red Bluff',
+    seoTitle: 'Trex Picture-Frame Deck in Red Bluff',
     category: 'decking',
     location: 'Red Bluff, CA',
     challenge: 'The homeowner was tired of repainting and maintaining an old wood deck every season, and he cared a great deal about how the replacement would look.',

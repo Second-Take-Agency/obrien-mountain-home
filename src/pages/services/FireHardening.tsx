@@ -90,10 +90,10 @@ const providerBase = {
   "url": "https://obrienmountainhome.com",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "1308 Court St",
+    "streetAddress": "1304 East St",
     "addressLocality": "Redding",
     "addressRegion": "CA",
-    "postalCode": "96001",
+    "postalCode": "96003",
     "addressCountry": "US"
   }
 };
@@ -161,7 +161,7 @@ const FireHardening = () => {
       <main>
         {/* Hero */}
         <ParallaxHero
-          src="https://vibe.filesafe.space/1777345871363473576/assets/4506b997-edbb-4bf8-981c-11dbe97372dc.png"
+          src="/images/site/4506b997.webp"
           alt="Fire hardening vents installed on a Northern California home"
           overlayClass="bg-gradient-to-r from-slate-950/90 via-slate-950/75 to-slate-950/50"
         >
@@ -280,7 +280,7 @@ const FireHardening = () => {
         <section className="relative py-24 overflow-hidden">
           <div className="absolute inset-0">
             <img
-              src="https://vibe.filesafe.space/1777345871363473576/assets/cdba6534-38c2-4e0c-9026-0799d0e05c65.jpg"
+              src="/images/site/cdba6534.webp"
               alt="Northern California mountain home exterior"
               className="w-full h-full object-cover"
               loading="lazy"

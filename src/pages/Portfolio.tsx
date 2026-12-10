@@ -131,7 +131,7 @@ const PortfolioPage = () => {
       <main>
         {/* Hero */}
         <ParallaxHero
-          src="https://vibe.filesafe.space/1777345871363473576/assets/27902a8d-1ff2-4ab0-9572-cceb3bc46f72.png"
+          src="/images/site/27902a8d.webp"
           alt="O'Brien Mountain Home recent projects — decking, siding, fire hardening"
           overlayClass="bg-slate-900/80"
           className="min-h-[65vh]"
@@ -174,8 +174,8 @@ const PortfolioPage = () => {
             </AnimatedSection>
 
             <BeforeAfterSlider 
-              beforeImage="https://vibe.filesafe.space/1777345871363473576/attachments/70d3b0e5-f3b0-414e-b9a4-97003e2337bc.webp"
-              afterImage="https://vibe.filesafe.space/1777345871363473576/attachments/70d3b0e5-f3b0-414e-b9a4-97003e2337bc.webp"
+              beforeImage="/images/site/70d3b0e5.webp"
+              afterImage="/images/site/70d3b0e5.webp"
               beforeLabel="Before — Old Wood Siding"
               afterLabel="After — Fiber Cement"
               title="Exterior Siding Transformation"
@@ -184,8 +184,8 @@ const PortfolioPage = () => {
             />
 
             <BeforeAfterSlider 
-              beforeImage="https://vibe.filesafe.space/1777345871363473576/attachments/788b8912-c7c7-4f9b-bd7b-e5061a16f3c5.jpg"
-              afterImage="https://vibe.filesafe.space/1777345871363473576/attachments/788b8912-c7c7-4f9b-bd7b-e5061a16f3c5.jpg"
+              beforeImage="/images/site/788b8912.webp"
+              afterImage="/images/site/788b8912.webp"
               beforeLabel="Before — Old Deck Framing"
               afterLabel="After — New Composite Deck"
               title="Custom Deck Rebuild"
@@ -203,7 +203,7 @@ const PortfolioPage = () => {
         <section className="relative py-24 overflow-hidden">
           <div className="absolute inset-0 z-0">
             <img 
-              src="https://vibe.filesafe.space/1777345871363473576/assets/ae7de53d-c036-4874-96ab-b5aa446004c4.png" 
+              src="/images/site/ae7de53d.webp" 
               alt="Beautiful home exterior upgraded with fire-resistant siding in Northern California" 
               className="w-full h-full object-cover"
             />

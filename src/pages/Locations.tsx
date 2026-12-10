@@ -59,10 +59,10 @@ const LocationsHub = () => {
               "telephone": "+15309997495",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "1308 Court St",
+                "streetAddress": "1304 East St",
                 "addressLocality": "Redding",
                 "addressRegion": "CA",
-                "postalCode": "96001",
+                "postalCode": "96003",
                 "addressCountry": "US"
               },
               "areaServed": locations.map(loc =>
@@ -103,7 +103,7 @@ const LocationsHub = () => {
 
       <main>
         <ParallaxHero
-          src="https://vibe.filesafe.space/1777345871363473576/assets/c1315190-a555-4031-ac6a-4a9b551f2b09.png"
+          src="/images/site/c1315190.webp"
           alt="Northern California mountain communities served by O'Brien Mountain Home"
           overlayClass="bg-slate-900/78"
         >

@@ -87,10 +87,10 @@ const residentialSidingServiceSchema = {
     "url": "https://obrienmountainhome.com",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "1308 Court St",
+      "streetAddress": "1304 East St",
       "addressLocality": "Redding",
       "addressRegion": "CA",
-      "postalCode": "96001",
+      "postalCode": "96003",
       "addressCountry": "US"
     }
   },
@@ -150,7 +150,7 @@ const ResidentialSiding = () => {
       <main>
         {/* Hero */}
         <ParallaxHero
-          src="https://vibe.filesafe.space/1777345871363473576/assets/141e4d69-d98b-414a-9745-1bbc6aa66693.png"
+          src="/images/site/141e4d69.webp"
           alt="Residential siding installed on a Northern California home"
           overlayClass="bg-gradient-to-r from-slate-950/90 via-slate-950/75 to-slate-950/50"
         >
@@ -217,7 +217,7 @@ const ResidentialSiding = () => {
         <section className="relative py-24 overflow-hidden">
           <div className="absolute inset-0">
             <img
-              src="https://vibe.filesafe.space/1777345871363473576/assets/677655c1-f6fc-41ce-9626-ca4a7608425b.jpg"
+              src="/images/site/677655c1.webp"
               alt="Beautiful Northern California home exterior with new siding"
               className="w-full h-full object-cover"
               loading="lazy"

@@ -8,8 +8,9 @@ import PortfolioCarousel from '@/components/PortfolioCarousel';
 
 const categories = ["All", "Fire Hardening", "Decking", "Residential Siding", "Commercial Siding"];
 
-const PortfolioGallery = ({ limit }: { limit?: number }) => {
-  const [activeCategory, setActiveCategory] = useState("All");
+// initialCategory lets a service page show only its own projects (e.g. "Decking").
+const PortfolioGallery = ({ limit, initialCategory = "All" }: { limit?: number; initialCategory?: string }) => {
+  const [activeCategory, setActiveCategory] = useState(initialCategory);
 
   const filteredProjects = activeCategory === "All" 
     ? projects 

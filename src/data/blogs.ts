@@ -444,7 +444,7 @@ export const blogs: BlogPost[] = [
     cities: ['northern-california'],
     author: "Marcus Crans",
     date: "July 9, 2026",
-    image: "https://vibe.filesafe.space/1777345871363473576/assets/317434ae-1d2e-46bd-9dd1-37acd5e6a934.png",
+    image: "/images/site/317434ae.webp",
     readTime: "5 min read",
     keywords: "signs you need new siding, when to replace siding, siding damage signs, cracked fiber cement siding, fiber cement siding lifespan"
   },
@@ -464,7 +464,7 @@ export const blogs: BlogPost[] = [
 
       <p>Research from the Insurance Institute for Business & Home Safety (IBHS) and CAL FIRE consistently shows that the vast majority of homes destroyed in wildfires are not consumed by a wall of flames. They are ignited by <strong>wind-blown embers</strong> — also called firebrands — that land on or near the home hours before the flame front arrives. These embers find small openings, combustible surfaces, and unprotected areas. A home that looks intact from the outside can be burning from within before anyone realizes it.</p>
 
-      <img src="https://vibe.filesafe.space/1777345871363473576/assets/4506b997-edbb-4bf8-981c-11dbe97372dc.png" alt="Fire hardening vent installation on a Northern California home" />
+      <img src="/images/site/4506b997.webp" alt="Fire hardening vent installation on a Northern California home" />
 
       <h2>The Ember Threat: How Homes Actually Catch Fire</h2>
 
@@ -509,7 +509,7 @@ export const blogs: BlogPost[] = [
 
       <p>The Carr Fire alone destroyed more than 1,000 structures in the Redding area. The Camp Fire destroyed over 18,000 structures in Paradise and Magalia — the most destructive fire in California history at the time. These are not distant cautionary tales; they are what happened in our communities.</p>
 
-      <img src="https://vibe.filesafe.space/1777345871363473576/assets/27902a8d-1ff2-4ab0-9572-cceb3bc46f72.png" alt="Ember-resistant Vulcan vent installation protecting a Northern California home" />
+      <img src="/images/site/27902a8d.webp" alt="Ember-resistant Vulcan vent installation protecting a Northern California home" />
 
       <h2>What a Fire Hardening Assessment Looks Like</h2>
 
@@ -539,7 +539,7 @@ export const blogs: BlogPost[] = [
     cities: ['northern-california'],
     author: 'Marcus Crans',
     date: 'April 20, 2026',
-    image: 'https://vibe.filesafe.space/1777345871363473576/assets/4506b997-edbb-4bf8-981c-11dbe97372dc.png',
+    image: '/images/site/4506b997.webp',
     readTime: '10 min read'
   },
   {
@@ -558,7 +558,7 @@ export const blogs: BlogPost[] = [
 
       <p>Redwood and cedar have been the traditional decking choices in California for decades. They're beautiful, they feel natural, and they're widely available. But in the specific conditions of the North State, they come with significant drawbacks.</p>
 
-      <img src="https://vibe.filesafe.space/1777345871363473576/assets/27902a8d-1ff2-4ab0-9572-cceb3bc46f72.png" alt="Custom deck built with composite materials in Northern California" />
+      <img src="/images/site/27902a8d.webp" alt="Custom deck built with composite materials in Northern California" />
 
       <h3>Heat and UV Degradation</h3>
       <p>Redding regularly hits 110°F or higher in summer. At these temperatures, wood decks absorb heat and can become uncomfortably hot to walk on barefoot. More importantly, prolonged UV exposure causes wood to dry out, crack, splinter, and "silver" — turning a beautiful new deck gray and rough within just a few seasons without annual maintenance.</p>
@@ -588,7 +588,7 @@ export const blogs: BlogPost[] = [
       <h3>Long-Term Value</h3>
       <p>Premium composite decking typically carries 25-30 year warranties. When you factor in zero maintenance cost (no sealing, staining, or sanding), the total cost of ownership over the life of the deck often makes composite the more economical choice — even when the upfront material cost is higher.</p>
 
-      <img src="https://vibe.filesafe.space/1777345871363473576/assets/ae7de53d-c036-4874-96ab-b5aa446004c4.png" alt="Finished composite deck with mountain views in Northern California" />
+      <img src="/images/site/ae7de53d.webp" alt="Finished composite deck with mountain views in Northern California" />
 
       <h2>PVC Decking: Premium Performance for High-Heat Climates</h2>
 
@@ -619,7 +619,7 @@ export const blogs: BlogPost[] = [
     cities: ['redding-ca'],
     author: 'Marcus Crans',
     date: 'April 15, 2026',
-    image: 'https://vibe.filesafe.space/1777345871363473576/assets/27902a8d-1ff2-4ab0-9572-cceb3bc46f72.png',
+    image: '/images/site/27902a8d.webp',
     readTime: '9 min read'
   },
   {
@@ -636,7 +636,7 @@ export const blogs: BlogPost[] = [
 
       <p>This is the factor that matters most in Northern California, and it's not even close. <strong>Vinyl siding is essentially plastic.</strong> It melts at relatively low temperatures, releases toxic fumes when it burns, and can actually fuel a fire when exposed to direct flame or intense radiant heat. In a wildfire event, vinyl siding contributes to the problem.</p>
 
-      <img src="https://vibe.filesafe.space/1777345871363473576/assets/141e4d69-d98b-414a-9745-1bbc6aa66693.png" alt="James Hardie fiber cement siding installation on a Northern California home" />
+      <img src="/images/site/141e4d69.webp" alt="James Hardie fiber cement siding installation on a Northern California home" />
 
       <p><strong>James Hardie fiber cement siding is non-combustible.</strong> It carries a Class A fire rating — the highest available — meaning it will not ignite when exposed to direct flame or ember contact under standard testing conditions. It won't melt, warp, or release burning droplets in a fire event.</p>
 
@@ -660,7 +660,7 @@ export const blogs: BlogPost[] = [
       <h3>How Fiber Cement Handles the Same Conditions</h3>
       <p>James Hardie fiber cement is dimensionally stable — it does not expand and contract the way vinyl does in heat. It holds paint dramatically longer than wood or vinyl because the substrate is not moving with temperature changes. Hardie products come with a ColorPlus factory-finish option that carries a 15-year limited warranty against fading, chipping, and peeling. When it does eventually need repainting, it can be painted like any other exterior surface — giving you full color flexibility over the life of the home.</p>
 
-      <img src="https://vibe.filesafe.space/1777345871363473576/assets/ae7de53d-c036-4874-96ab-b5aa446004c4.png" alt="Well-maintained fiber cement siding on a Northern California mountain home" />
+      <img src="/images/site/ae7de53d.webp" alt="Well-maintained fiber cement siding on a Northern California mountain home" />
 
       <h2>Moisture and Pest Resistance</h2>
 
@@ -704,7 +704,7 @@ export const blogs: BlogPost[] = [
     category: 'Siding',
     author: 'Marcus Crans',
     date: 'April 10, 2026',
-    image: 'https://vibe.filesafe.space/1777345871363473576/assets/141e4d69-d98b-414a-9745-1bbc6aa66693.png',
+    image: '/images/site/141e4d69.webp',
     readTime: '11 min read'
   },
   {
@@ -719,7 +719,7 @@ export const blogs: BlogPost[] = [
 
       <h2>Material Options for Commercial Applications</h2>
 
-      <img src="https://vibe.filesafe.space/1777345871363473576/assets/459e268e-bc09-44a5-baf2-77ea643e1b61.png" alt="Commercial siding installation in Northern California" />
+      <img src="/images/site/459e268e.webp" alt="Commercial siding installation in Northern California" />
 
       <h3>Fiber Cement</h3>
       <p>James Hardie and other fiber cement products are the leading choice for commercial siding in fire-prone areas of Northern California. Non-combustible, Class A fire-rated, and dimensionally stable in Redding's extreme heat, fiber cement is appropriate for virtually any commercial application. It holds paint well, resists insects and rot, and satisfies most commercial building code requirements for exterior wall assemblies in WUI zones. For commercial buildings in Shasta County, Butte County, and other high-risk areas, fiber cement is increasingly the default specification.</p>
@@ -773,7 +773,7 @@ export const blogs: BlogPost[] = [
     cities: ['northern-california'],
     author: 'Marcus Crans',
     date: 'March 28, 2026',
-    image: 'https://vibe.filesafe.space/1777345871363473576/assets/459e268e-bc09-44a5-baf2-77ea643e1b61.png',
+    image: '/images/site/459e268e.webp',
     readTime: '9 min read'
   },
 ];

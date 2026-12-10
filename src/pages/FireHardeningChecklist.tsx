@@ -10,8 +10,8 @@ import FAQ from '@/components/FAQ';
 import { checklistFaqs, buildFaqSchema } from '@/data/pageFaqs';
 import { useParallax } from '@/hooks/useParallax';
 
-const HERO_BG = "https://vibe.filesafe.space/1777345871363473576/assets/c61746e8-5d99-4de6-b01e-617ccd3a6acb.png";
-const CHECKLIST_IMG = "https://vibe.filesafe.space/1777345871363473576/assets/ac2f203b-87bd-4609-aefe-ae6e1ea4fbcf.png";
+const HERO_BG = "/images/site/c61746e8.webp";
+const CHECKLIST_IMG = "/images/site/ac2f203b.webp";
 
 const checklistItems = [
   {

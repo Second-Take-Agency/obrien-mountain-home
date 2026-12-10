@@ -114,6 +114,22 @@ export const serviceFaqs: Record<string, FAQItem[]> = {
     {
       question: "How long does a deck project take?",
       answer: "Most custom deck projects take between one and three weeks from start of installation, depending on the size, complexity, elevation, and material availability. We'll give you a realistic timeline during the estimate phase so you can plan accordingly. We don't rush — we'd rather take the time to do it right than cut corners to close out quickly."
+    },
+    {
+      question: "Do I need a permit to build a deck in Redding or Shasta County?",
+      answer: "Usually, yes. Under the California Residential Code, a deck generally needs a building permit if it is attached to the house, more than 30 inches above the ground, larger than 200 square feet, or serves a required exit door. Most of the decks we build meet at least one of those, so we pull the permit for you and handle the inspections. If your home is in a Fire Hazard Severity Zone, the decking material must also meet California's wildfire building code."
+    },
+    {
+      question: "What is the difference between a deck builder and a handyman?",
+      answer: "A licensed deck builder carries a California contractor license, insurance, and the experience to design footings, framing and railings that pass inspection. In California, any job over $500 in labor and materials legally requires a licensed contractor. We are licensed (CA #1135995), pull permits, and build to code, so your deck is safe and does not cause problems when you sell the home."
+    },
+    {
+      question: "Can you build a deck on a sloped or hillside lot?",
+      answer: "Yes. Many homes around Redding, Shasta Lake and the foothills sit on slopes. Hillside decks need taller posts, engineered footings and bracing, and we often recommend Fortress steel framing for them because it is strong, straight and will not rot or burn. We look at the slope, soil and access during the estimate and design the deck around them."
+    },
+    {
+      question: "When is the best time of year to build a deck in Redding?",
+      answer: "Spring and fall are the most popular times because the weather is mild for concrete footings and outdoor work. We build year-round, though. Booking your estimate in winter is a good way to get on the schedule early so your deck is ready before summer."
     }
   ],
   "residential-siding": [

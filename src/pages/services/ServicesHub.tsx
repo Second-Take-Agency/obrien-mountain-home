@@ -46,7 +46,7 @@ const ServicesHub = () => {
 
       <main>
         <ParallaxHero
-          src="https://vibe.filesafe.space/1777345871363473576/assets/c1315190-a555-4031-ac6a-4a9b551f2b09.png"
+          src="/images/site/c1315190.webp"
           alt="O'Brien Mountain Home Services — Northern California"
           overlayClass="bg-slate-900/80"
         >

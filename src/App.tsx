@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import React, { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -28,6 +28,7 @@ const FireHardeningChecklist = lazy(() => import("./pages/FireHardeningChecklist
 const LocationPage = lazy(() => import("./pages/LocationPage"));
 const LocationsHub = lazy(() => import("./pages/Locations"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Resources = lazy(() => import("./pages/Resources"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const Terms = lazy(() => import("./pages/Terms"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -40,17 +41,15 @@ const queryClient = new QueryClient();
 // Minimal fallback — white screen while route chunk downloads (typically <200ms on fast connection)
 const PageFallback = () => <div className="min-h-screen bg-white" />;
 
-const App = () => (
-  <HelmetProvider>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster position="top-center" />
-        <BrowserRouter>
-          <ScrollToTop />
-          <PageTransition>
-            <ChunkErrorBoundary>
-            <Suspense fallback={<PageFallback />}>
-              <Routes>
+// Everything inside the router. Shared by the browser entry (BrowserRouter)
+// and the build-time prerender (StaticRouter in src/entry-server.tsx).
+export const AppRoutes = () => (
+  <>
+    <ScrollToTop />
+    <PageTransition>
+      <ChunkErrorBoundary>
+        <Suspense fallback={<PageFallback />}>
+          <Routes>
                 <Route path="/" element={<Index />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/blog" element={<BlogHub />} />
@@ -77,20 +76,36 @@ const App = () => (
 
                 {/* Support */}
                 <Route path="/contact" element={<Contact />} />
+                <Route path="/resources" element={<Resources />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/terms" element={<Terms />} />
                 {/* Catch-all */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
-            </Suspense>
-            </ChunkErrorBoundary>
-          </PageTransition>
-          <BackToTopButton />
+        </Suspense>
+      </ChunkErrorBoundary>
+    </PageTransition>
+    <BackToTopButton />
+  </>
+);
 
-        </BrowserRouter>
+export const AppProviders = ({ children, helmetContext }: { children: React.ReactNode; helmetContext?: Record<string, unknown> }) => (
+  <HelmetProvider context={helmetContext}>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster position="top-center" />
+        {children}
       </TooltipProvider>
     </QueryClientProvider>
   </HelmetProvider>
+);
+
+const App = () => (
+  <AppProviders>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  </AppProviders>
 );
 
 export default App;

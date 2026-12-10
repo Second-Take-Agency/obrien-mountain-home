@@ -145,6 +145,86 @@ export const locations: Location[] = [
     longitude: -122.3108
   },
   {
+    id: "shasta-lake",
+    name: "Shasta Lake, CA",
+    slug: "shasta-lake-ca",
+    county: "Shasta County",
+    description: "Just north of Redding and below Shasta Dam, Shasta Lake homes sit among oak, grass and brush foothills. We build decks, install siding and harden homes against embers for Shasta Lake homeowners.",
+    localFocus: ["City of Shasta Lake", "Shasta Dam and lake country", "Oak and grass foothills", "Sloped lots", "Ember-resistant upgrades"],
+    latitude: 40.6804,
+    longitude: -122.3708,
+    faqs: [
+      {
+        q: "Do you serve the City of Shasta Lake?",
+        a: "Yes. Shasta Lake is about 15 minutes north of our Redding base. We provide deck building and repair, residential siding, and fire hardening for homes in Shasta Lake and the surrounding foothills."
+      },
+      {
+        q: "Is Shasta Lake a high wildfire risk area?",
+        a: "Much of the area around Shasta Lake is oak, grass and brush foothill land, and parts of it fall in Fire Hazard Severity Zones. Ember-resistant vents, non-combustible siding and fire-aware deck materials are the upgrades we recommend most."
+      }
+    ]
+  },
+  {
+    id: "anderson",
+    name: "Anderson, CA",
+    slug: "anderson-ca",
+    county: "Shasta County",
+    description: "South of Redding on the Sacramento River, Anderson homes face long, hot, dry summers. We help Anderson homeowners with low-maintenance decks, durable siding, and defensible-space and fire hardening upgrades.",
+    localFocus: ["City of Anderson", "Sacramento River", "Hot valley summers", "Defensible space inspections", "Low-maintenance decks"],
+    latitude: 40.4482,
+    longitude: -122.2978,
+    faqs: [
+      {
+        q: "Do you work in Anderson, CA?",
+        a: "Yes. Anderson is a short drive south of our Redding base. We build and repair decks, install fiber cement siding, and do fire hardening upgrades for Anderson homes."
+      },
+      {
+        q: "Can you help my Anderson home pass a defensible space inspection?",
+        a: "We focus on the home itself: ember-resistant vents, non-combustible siding, deck upgrades and the area right next to the house. Those upgrades work alongside the vegetation clearing CAL FIRE inspectors look for."
+      }
+    ]
+  },
+  {
+    id: "cottonwood",
+    name: "Cottonwood, CA",
+    slug: "cottonwood-ca",
+    county: "Shasta County",
+    description: "Rural Cottonwood, on the Shasta and Tehama county line, is ranch land, larger lots and open grassland. We build decks, replace siding and fire-harden rural homes across the Cottonwood area.",
+    localFocus: ["Rural and ranch properties", "Shasta–Tehama county line", "Open grassland", "Larger decks", "Fire-aware materials"],
+    latitude: 40.3857,
+    longitude: -122.2808,
+    faqs: [
+      {
+        q: "Do you serve rural properties around Cottonwood?",
+        a: "Yes. We work on homes, cabins and ranch properties throughout Cottonwood and the surrounding rural area on both sides of the Shasta and Tehama county line."
+      },
+      {
+        q: "What exterior upgrades matter most for a rural Cottonwood home?",
+        a: "Dry grass can carry fire right up to a house, so we usually start with ember-resistant vents, the deck and the area under it, and any combustible siding. Those are the spots embers most often ignite."
+      }
+    ]
+  },
+  {
+    id: "palo-cedro",
+    name: "Palo Cedro, CA",
+    slug: "palo-cedro-ca",
+    county: "Shasta County",
+    description: "East of Redding along Highway 44, Palo Cedro is wooded, multi-acre lots with oaks and pines. We build decks, install siding and fire-harden Palo Cedro homes where leaves, needles and embers are a real concern.",
+    localFocus: ["Highway 44 corridor", "Wooded acreage", "Oaks and pines", "Leaf and needle build-up", "Ember-resistant upgrades"],
+    latitude: 40.5638,
+    longitude: -122.2389,
+    faqs: [
+      {
+        q: "Do you work in Palo Cedro?",
+        a: "Yes. Palo Cedro is about 15 minutes east of our Redding base. We provide deck building and repair, residential siding, and fire hardening for homes in Palo Cedro and nearby communities along Highway 44."
+      },
+      {
+        q: "Why do wooded lots in Palo Cedro need extra fire protection?",
+        a: "Leaves and pine needles collect in gutters, on decks and against walls, and embers ignite them easily. Ember-resistant vents, gutter guards, fire-aware decking and non-combustible siding close off the most common ways a home catches fire."
+      }
+    ]
+  },
+  {
     id: "northern-california",
     name: "Northern California",
     slug: "northern-california",

@@ -22,7 +22,7 @@ const SEO: React.FC<SEOProps> = ({
   title,
   description,
   canonical = "/",
-  image = "https://vibe.filesafe.space/1777345871363473576/assets/99cdc4bc-0ac2-4dd1-b0b7-0cc82cf49e32.png",
+  image = "/images/site/99cdc4bc.jpg",
   schema,
   ogType = 'website',
   publishedTime,

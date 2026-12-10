@@ -6,7 +6,7 @@ import { services } from '@/data/services';
 import { locations } from '@/data/locations';
 import { cn } from '@/lib/utils';
 
-const LOGO_URL = "https://vibe.filesafe.space/1777345871363473576/assets/4e7f7a7c-4717-499f-a454-2b64f9ad4ab5.png";
+const LOGO_URL = "/images/site/4e7f7a7c.webp";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);

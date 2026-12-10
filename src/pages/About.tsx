@@ -60,7 +60,7 @@ const About = () => {
       <main>
         {/* Hero Section */}
         <ParallaxHero
-          src="https://vibe.filesafe.space/1777345871363473576/assets/ae7de53d-c036-4874-96ab-b5aa446004c4.png"
+          src="/images/site/ae7de53d.webp"
           alt="Beautiful Northern California mountain scenery"
           overlayClass="bg-slate-900/70"
         >

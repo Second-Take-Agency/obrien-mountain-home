@@ -15,7 +15,10 @@ import ServiceCard from '@/components/ServiceCard';
 import PromotionsSection from '@/components/PromotionsSection';
 import FAQ from '@/components/FAQ';
 import { faqs } from '@/data/faqs';
-import { MapPin, ShieldCheck, Hammer, Home } from 'lucide-react';
+import { locationDecks } from '@/data/locationDecks';
+import { portfolioProjects } from '@/data/portfolio';
+import { BUSINESS, BUSINESS_ID, POSTAL_ADDRESS, GBP_URL, SAME_AS } from '@/data/business';
+import { MapPin, ShieldCheck, Hammer, Home, CheckCircle2, ClipboardCheck } from 'lucide-react';
 import NotFound from '@/pages/NotFound';
 import { AnimatedSection, StaggeredGrid } from '@/components/AnimatedSection';
 import ParallaxHero from '@/components/ParallaxHero';
@@ -48,17 +51,26 @@ const LocationPage = () => {
   const fullSeoTitle = `${city} Siding, Decks & Fire Hardening`;
   const seoTitle = fullSeoTitle.length <= 41 ? fullSeoTitle : `${city} Siding & Fire Hardening`;
 
-  // Merge location-specific FAQs with general FAQs (location-specific shown first)
-  const locationFaqItems = location.faqs
-    ? [...location.faqs.map(f => ({ question: f.q, answer: f.a })), ...faqs.slice(0, 3)]
+  const deck = locationDecks[location.slug];
+  const cityShort = location.name.split(',')[0];
+  // Deck projects from this town, then other deck projects as nearby examples.
+  const deckProjects = [
+    ...portfolioProjects.filter(p => p.slug && p.location === location.name && (p.category === 'decking' || /deck/i.test(p.title))),
+    ...portfolioProjects.filter(p => p.slug && p.category === 'decking' && p.location !== location.name),
+  ].slice(0, 3);
+
+  // Location-specific FAQs first (including the town's deck question), then general ones.
+  const ownFaqs = [...(location.faqs ?? []), ...(deck ? [deck.faq] : [])];
+  const locationFaqItems = ownFaqs.length
+    ? [...ownFaqs.map(f => ({ question: f.q, answer: f.a })), ...faqs.slice(0, 3)]
     : faqs;
 
   // FAQPage schema using location-specific FAQs when available
-  const locationFaqSchema = location.faqs
+  const locationFaqSchema = ownFaqs.length
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": location.faqs.map(f => ({
+        "mainEntity": ownFaqs.map(f => ({
           "@type": "Question",
           "name": f.q,
           "acceptedAnswer": { "@type": "Answer", "text": f.a }
@@ -77,32 +89,17 @@ const LocationPage = () => {
         schema={[
           {
             "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            "name": "O'Brien Mountain Home",
-            "telephone": "+15309997495",
-            "url": "https://obrienmountainhome.com",
-            "hasMap": "https://maps.google.com/?cid=12902506597741023963",
-            "sameAs": [
-              "https://www.facebook.com/obrienmountainhome",
-              "https://maps.google.com/?cid=12902506597741023963"
-            ],
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "1308 Court St",
-              "addressLocality": "Redding",
-              "addressRegion": "CA",
-              "postalCode": "96001",
-              "addressCountry": "US"
-            },
-            /* The business sits in Redding regardless of which location page this is —
-               previously each page claimed the *city's* coordinates as the business's,
-               which contradicted the address and the GBP pin. The city belongs in
-               areaServed below, not in geo. */
-            "geo": {
-              "@type": "GeoCoordinates",
-              "latitude": 40.5848753,
-              "longitude": -122.3966021
-            },
+            // Same business entity as every other page (src/data/business.ts),
+            // with this town as the area served.
+            "@type": "GeneralContractor",
+            "@id": BUSINESS_ID,
+            "name": BUSINESS.name,
+            "telephone": BUSINESS.telephone,
+            "url": BUSINESS.url,
+            "hasMap": GBP_URL,
+            "sameAs": SAME_AS,
+            "address": POSTAL_ADDRESS,
+            "geo": { "@type": "GeoCoordinates", ...BUSINESS.geo },
             // The Northern California page covers a region, not a city, so it is
             // typed as an AdministrativeArea. The city pages keep City + the
             // county as containedInPlace.
@@ -138,7 +135,7 @@ const LocationPage = () => {
       <main>
         {/* Hero Section */}
         <ParallaxHero
-          src="https://vibe.filesafe.space/1777345871363473576/assets/c1315190-a555-4031-ac6a-4a9b551f2b09.png"
+          src="/images/site/c1315190.webp"
           alt={`${location.name} Northern California home exterior`}
           overlayClass="bg-slate-900/75"
         >
@@ -192,6 +189,56 @@ const LocationPage = () => {
             </StaggeredGrid>
           </div>
         </section>
+
+        {/* Deck building in this town: town-specific copy from locationDecks.ts */}
+        {deck && (
+          <section className="py-24 bg-white border-b border-slate-100">
+            <div className="container mx-auto px-4 max-w-5xl">
+              <AnimatedSection>
+                <h2 className="text-3xl md:text-4xl font-bold mb-6">
+                  {location.slug === 'northern-california' ? 'Deck Builder for Northern California' : `Deck Builder in ${location.name}`}
+                </h2>
+                <p className="text-lg text-slate-600 leading-relaxed mb-8">{deck.intro}</p>
+                <div className="grid md:grid-cols-2 gap-8 mb-10">
+                  <ul className="space-y-3">
+                    {deck.points.map(point => (
+                      <li key={point} className="flex items-start gap-3 text-slate-700">
+                        <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="rounded-2xl bg-slate-50 border border-slate-200 p-6">
+                    <h3 className="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                      <ClipboardCheck className="w-5 h-5 text-primary" />
+                      Deck permits in {cityShort}
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{deck.permits} We pull the permit and schedule the inspections for you.</p>
+                  </div>
+                </div>
+                {deckProjects.length > 0 && (
+                  <>
+                    <h3 className="text-xl font-bold mb-4">Recent deck projects</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                      {deckProjects.map(p => (
+                        <Link key={p.id} to={`/portfolio/${p.slug}`} className="group block rounded-2xl overflow-hidden border border-slate-200 hover:border-primary/40 hover:shadow-md transition-all">
+                          <img src={p.image} alt={p.title} className="w-full h-40 object-cover" loading="lazy" />
+                          <div className="p-4">
+                            <div className="font-semibold text-slate-900 group-hover:text-primary leading-snug">{p.title}</div>
+                            <div className="text-xs text-slate-500 mt-1">{p.location}</div>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  </>
+                )}
+                <Button asChild size="lg" className="rounded-full px-8 font-bold">
+                  <Link to="/services/decking">See our deck building services</Link>
+                </Button>
+              </AnimatedSection>
+            </div>
+          </section>
+        )}
 
         <PromotionsSection />
 
@@ -282,7 +329,7 @@ const LocationPage = () => {
         <section id="estimate" className="relative py-24 overflow-hidden">
           <div className="absolute inset-0">
             <img
-              src="https://vibe.filesafe.space/1777345871363473576/assets/477298a7-0d7b-4fac-bf07-cae2ba58f2cf.jpg"
+              src="/images/site/477298a7.webp"
               alt={`Finished deck on a ${location.name} area home`}
               className="w-full h-full object-cover"
               loading="lazy"

@@ -35,16 +35,16 @@ const ContactPage = () => {
               ],
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "1308 Court St",
+                "streetAddress": "1304 East St",
                 "addressLocality": "Redding",
                 "addressRegion": "CA",
-                "postalCode": "96001",
+                "postalCode": "96003",
                 "addressCountry": "US"
               },
               "geo": {
                 "@type": "GeoCoordinates",
-                "latitude": 40.5848753,
-                "longitude": -122.3966021
+                "latitude": 40.58669,
+                "longitude": -122.38931
               }
             }
           },
@@ -64,7 +64,7 @@ const ContactPage = () => {
 
       <main>
         <ParallaxHero
-          src="https://vibe.filesafe.space/1777345871363473576/assets/ae7de53d-c036-4874-96ab-b5aa446004c4.png"
+          src="/images/site/ae7de53d.webp"
           alt="Contact O'Brien Mountain Home for a free estimate"
           overlayClass="bg-slate-900/80"
           className="min-h-[50vh]"
@@ -118,7 +118,7 @@ const ContactPage = () => {
                       </div>
                       <div>
                         <div className="font-bold text-slate-900">Address</div>
-                        <div className="text-slate-600">1308 Court St, Redding, CA 96001</div>
+                        <div className="text-slate-600">1304 East St, Redding, CA 96003</div>
                       </div>
                     </div>
 
@@ -156,8 +156,8 @@ const ContactPage = () => {
                 <div className="aspect-video bg-slate-100 rounded-2xl overflow-hidden relative border border-slate-200">
                   {/* Points at the business address, not the Redding city centre as before. */}
                   <iframe
-                    src="https://www.google.com/maps?q=1308+Court+St,+Redding,+CA+96001&output=embed"
-                    title="O'Brien Mountain Home — 1308 Court St, Redding, CA 96001"
+                    src="https://www.google.com/maps?q=1304+East+St,+Redding,+CA+96003&output=embed"
+                    title="O'Brien Mountain Home — 1304 East St, Redding, CA 96003"
                     width="100%" 
                     height="100%" 
                     style={{ border: 0 }} 

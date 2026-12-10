@@ -8,15 +8,15 @@ import React from 'react';
 // TimberTech — official white logo
 const TIMBERTECH_LOGO = "https://centralvalley-6006204.content2.toolbxapp.com/wp-content/uploads/2025/04/Logo-Timbertech-White.png";
 // Fortress Building Products — official white PNG
-const FORTRESS_LOGO = "https://vibe.filesafe.space/1777345871363473576/assets/bc77b4fe-63d4-4843-bab9-3b8774f86051.png";
+const FORTRESS_LOGO = "/images/site/bc77b4fe.webp";
 // Redding Chamber of Commerce — transparent PNG (invert to white)
-const REDDING_CHAMBER_LOGO = "https://vibe.filesafe.space/1777345871363473576/assets/2d08d04a-6657-4661-a339-3cb695ca8fbf.png";
+const REDDING_CHAMBER_LOGO = "/images/site/2d08d04a.png";
 // Vulcan Vents — official white outlined SVG
 const VULCAN_LOGO = "https://www.vulcanvents.com/wp-content/uploads/2021/10/vulcan-vents-white-outlined-logo.svg";
 // FireStorm Building Products — official white color SVG
 const FIRESTORM_LOGO = "https://firestormbuildingproducts.com/wp-content/uploads/2025/04/FireStorm-social-share.jpg";
 // James Hardie — official white PNG
-const HARDIE_LOGO = "https://vibe.filesafe.space/1777345871363473576/assets/0253decf-f8a3-4a99-b04f-4507040a0f3a.png";
+const HARDIE_LOGO = "/images/site/0253decf.webp";
 
 interface Partner {
   name: string;

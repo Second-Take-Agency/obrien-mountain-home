@@ -28,8 +28,8 @@ import { locations } from '@/data/locations';
 
 const commercialServiceAreaLocations = locations.filter(l => l.slug !== 'northern-california').slice(0, 6);
 
-const HERO_IMG = "https://vibe.filesafe.space/1777345871363473576/assets/459e268e-bc09-44a5-baf2-77ea643e1b61.png";
-const CTA_BG   = "https://vibe.filesafe.space/1777345871363473576/assets/3fb0f103-61a5-459d-9831-808feaf236e3.jpg";
+const HERO_IMG = "/images/site/459e268e.webp";
+const CTA_BG   = "/images/site/3fb0f103.webp";
 
 const schema = {
   "@context": "https://schema.org",
@@ -40,17 +40,17 @@ const schema = {
   "telephone": "+15309997495",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "1308 Court St",
+    "streetAddress": "1304 East St",
     "addressLocality": "Redding",
     "addressRegion": "CA",
-    "postalCode": "96001",
+    "postalCode": "96003",
     "addressCountry": "US"
   },
   "geo": {
     "@type": "GeoCoordinates",
     // Matches the Google Business Profile pin (see Index.tsx).
-    "latitude": 40.5848753,
-    "longitude": -122.3966021
+    "latitude": 40.58669,
+    "longitude": -122.38931
   },
   "areaServed": { "@type": "State", "name": "Northern California" },
   "hasOfferCatalog": {

@@ -1,15 +1,47 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
   "redirects": [
     {
       "source": "/commercial",
       "destination": "/services/commercial-siding",
       "permanent": true
-    }
-  ],
-  "rewrites": [
+    },
     {
-      "source": "/(.*)",
-      "destination": "/"
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/ember-fire",
+      "destination": "/services/fire-hardening",
+      "permanent": true
+    },
+    {
+      "source": "/find-verified-contractor",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/siding-contractor-redding-ca",
+      "destination": "/services/residential-siding",
+      "permanent": true
+    },
+    {
+      "source": "/blog/paradise-magalia-fire-hardening-guide",
+      "destination": "/blog/paradise-ca-zone-0-defensible-space-fire-hardening-rules",
+      "permanent": true
+    },
+    {
+      "source": "/blog/vulcan-vents-complete-guide",
+      "destination": "/blog/magalia-ember-resistant-vents-cost-wildfire-safety",
+      "permanent": true
     }
   ],
   "headers": [

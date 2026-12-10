@@ -16,6 +16,13 @@ import GoogleReviews from '@/components/GoogleReviews';
  * posts themselves because the publishing pipeline writes `category` and knows
  * nothing about routes.
  */
+// "December 7, 2026" -> "2026-12-07". Returns the input unchanged if it does not parse.
+const toIsoDate = (d: string) => {
+  const t = new Date(d);
+  if (isNaN(t.getTime())) return d;
+  return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+};
+
 const CATEGORY_TO_SERVICE: Record<string, string> = {
   'Fire Hardening': 'fire-hardening',
   'Decking': 'decking',
@@ -67,7 +74,8 @@ const BlogPost = () => {
             "@type": "BlogPosting",
             "headline": post.title,
             "description": post.excerpt,
-            "image": post.image,
+            // Schema needs absolute URLs and ISO dates; the data stores "/blog-images/…" and "December 7, 2026".
+            "image": post.image.startsWith('http') ? post.image : `https://obrienmountainhome.com${post.image}`,
             "author": {
               "@type": "Person",
               "name": post.author,
@@ -78,11 +86,11 @@ const BlogPost = () => {
               "name": "O'Brien Mountain Home",
               "logo": {
                 "@type": "ImageObject",
-                "url": "https://vibe.filesafe.space/1777345871363473576/assets/4e7f7a7c-4717-499f-a454-2b64f9ad4ab5.png"
+                "url": "https://obrienmountainhome.com/images/site/4e7f7a7c.webp"
               }
             },
-            "datePublished": post.date,
-            "dateModified": post.dateModified ?? post.date,
+            "datePublished": toIsoDate(post.date),
+            "dateModified": toIsoDate(post.dateModified ?? post.date),
             "mainEntityOfPage": {
               "@type": "WebPage",
               "@id": `https://obrienmountainhome.com/blog/${post.slug}`

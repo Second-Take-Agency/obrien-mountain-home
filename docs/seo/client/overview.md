@@ -17,7 +17,7 @@ This file is the source of truth for O'Brien Mountain Home business data. It is 
 - **Website:** https://obrienmountainhome.com
 - **Phone:** (530) 999-7495
 - **Email:** admin@obrienmountainhome.com
-- **Address:** 1308 Court St, Redding, CA 96001
+- **Address:** 1304 East St, Redding, CA 96003 (matches Google Business Profile)
 - **Primary City:** Redding, CA
 - **County:** Shasta County
 
@@ -79,15 +79,15 @@ See `competitors.md` for the full competitor list. Top known competitors in the 
   "email": "admin@obrienmountainhome.com",
   "url": "https://obrienmountainhome.com",
   "address": {
-    "streetAddress": "1308 Court St",
+    "streetAddress": "1304 East St",
     "addressLocality": "Redding",
     "addressRegion": "CA",
-    "postalCode": "96001",
+    "postalCode": "96003",
     "addressCountry": "US"
   },
   "geo": {
-    "latitude": 40.5865,
-    "longitude": -122.3917
+    "latitude": 40.58669,
+    "longitude": -122.38931
   },
   "priceRange": "$$",
   "openingHours": ["Mo-Fr 07:00-18:00", "Sa 08:00-16:00"]

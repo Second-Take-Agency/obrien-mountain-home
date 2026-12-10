@@ -4,8 +4,9 @@ import { Link } from 'react-router-dom';
 import { Facebook, Phone, Mail, MapPin, Star, MapIcon } from 'lucide-react';
 import { services } from '@/data/services';
 import { locations } from '@/data/locations';
+import { PROFILES, GBP_URL, GBP_REVIEW_URL, ADDRESS_ONE_LINE } from '@/data/business';
 
-const LOGO_URL = "https://vibe.filesafe.space/1777345871363473576/assets/4e7f7a7c-4717-499f-a454-2b64f9ad4ab5.png";
+const LOGO_URL = "/images/site/4e7f7a7c.webp";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -43,7 +44,7 @@ const Footer = () => {
                 <Facebook className="w-5 h-5" />
               </a>
               <a 
-                href="https://www.google.com/search?q=obrien+mountain+home"
+                href={GBP_URL}
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-slate-900 transition-colors"
@@ -53,7 +54,7 @@ const Footer = () => {
               </a>
             </div>
             <a
-              href="https://g.page/r/CdvSfOZj6Q6zEBM/review"
+              href={GBP_REVIEW_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-slate-800 hover:bg-primary hover:text-slate-900 transition-colors rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-300"
@@ -96,7 +97,7 @@ const Footer = () => {
               <Link to="/locations" className="hover:text-primary transition-colors">Service Areas</Link>
             </h3>
             <ul className="grid grid-cols-1 gap-4">
-              {locations.slice(0, 8).map((loc) => (
+              {locations.map((loc) => (
                 <li key={loc.id}>
                   <Link 
                     to={`/locations/${loc.slug}`} 
@@ -115,7 +116,7 @@ const Footer = () => {
             <ul className="flex flex-col gap-6">
               <li className="flex gap-4">
                 <MapPin className="w-5 h-5 text-primary shrink-0" />
-                <span className="text-slate-400 text-sm">1308 Court St, Redding, CA 96001</span>
+                <span className="text-slate-400 text-sm">{ADDRESS_ONE_LINE}</span>
               </li>
               <li className="flex gap-4">
                 <Phone className="w-5 h-5 text-primary shrink-0" />
@@ -138,11 +139,20 @@ const Footer = () => {
           </div>
         </div>
 
+        {/* Find us on: the same profiles listed in the schema sameAs */}
+        <div className="pt-8 border-t border-slate-800 mb-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500">
+          <span className="font-semibold uppercase tracking-wide text-slate-400">Find us on</span>
+          {PROFILES.map(p => (
+            <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">{p.name}</a>
+          ))}
+        </div>
+
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
           <p>© {currentYear} O'Brien Mountain Home. All Rights Reserved.</p>
           <div className="flex gap-6">
             <Link to="/blog" className="hover:text-primary transition-colors">Blog</Link>
+            <Link to="/resources" className="hover:text-primary transition-colors">Resources</Link>
             <Link to="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-primary transition-colors">Terms & Conditions</Link>
           </div>

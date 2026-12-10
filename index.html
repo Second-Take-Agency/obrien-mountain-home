@@ -5,22 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Google Search Console ownership. Static on purpose (no data-rh): must be in raw HTML and never removed by Helmet. -->
     <meta name="google-site-verification" content="Haj5fEhals5ovtAYM-kvND7HiLbYPhXfBzGuLni7HDw" />
-    <link rel="dns-prefetch" href="//vibe.filesafe.space" />
-    <link rel="preconnect" href="https://vibe.filesafe.space" crossorigin="anonymous" />
 
     <!--
-      FALLBACK METADATA ONLY — these are the HOMEPAGE values.
+      HOMEPAGE METADATA (template).
 
-      react-helmet-async injects correct per-page title/description/OG/canonical at
-      runtime, and Google renders JavaScript so it sees those. But social scrapers
-      (Facebook, LinkedIn, iMessage) generally do NOT run JS, so without these tags
-      they would show no preview at all — hence they stay.
-
-      Each tag carries data-rh="true", which marks it as Helmet-managed: when a route's
-      SEO component mounts, Helmet removes these and writes that page's own tags, so
-      JS-rendering clients get exactly one set, with no duplicates. No-JS scrapers still
-      see these homepage values on every URL; only build-time prerendering fixes that.
-      Until then, treat these as the no-JS fallback.
+      scripts/prerender.mjs builds every route into its own HTML file and swaps
+      these data-rh="true" tags for that page's own title, description, canonical,
+      Open Graph and JSON-LD. These values only reach a visitor on a page that fell
+      back to the SPA shell; react-helmet-async replaces them at runtime there too.
     -->
     <title>Siding &amp; Deck Contractor in Redding, CA | O’Brien Mountain Home</title>
     <meta name="description" content="Licensed siding and deck contractor in Redding, CA and the North State. O’Brien Mountain Home installs durable siding and custom decks. Free estimate." data-rh="true" />
@@ -28,7 +20,7 @@
     <meta property="og:title" content="Siding &amp; Deck Contractor in Redding, CA | O’Brien Mountain Home" data-rh="true" />
     <meta property="og:description" content="Licensed siding and deck contractor in Redding, CA and the North State. O’Brien Mountain Home installs durable siding and custom decks. Free estimate." data-rh="true" />
     <meta property="og:type" content="website" data-rh="true" />
-    <meta property="og:image" content="https://vibe.filesafe.space/1777345871363473576/assets/99cdc4bc-0ac2-4dd1-b0b7-0cc82cf49e32.png" data-rh="true" />
+    <meta property="og:image" content="https://obrienmountainhome.com/images/site/99cdc4bc.jpg" data-rh="true" />
     <!-- Open Graph requires an ABSOLUTE url. This was "/", which no scraper can resolve. -->
     <meta property="og:url" content="https://obrienmountainhome.com/" data-rh="true" />
     <meta property="og:site_name" content="O’Brien Mountain Home" data-rh="true" />
@@ -36,7 +28,7 @@
     <meta name="twitter:card" content="summary_large_image" data-rh="true" />
     <meta name="twitter:title" content="Siding &amp; Deck Contractor in Redding, CA | O’Brien Mountain Home" data-rh="true" />
     <meta name="twitter:description" content="Licensed siding and deck contractor in Redding, CA and the North State. O’Brien Mountain Home installs durable siding and custom decks. Free estimate." data-rh="true" />
-    <meta name="twitter:image" content="https://vibe.filesafe.space/1777345871363473576/assets/99cdc4bc-0ac2-4dd1-b0b7-0cc82cf49e32.png" data-rh="true" />
+    <meta name="twitter:image" content="https://obrienmountainhome.com/images/site/99cdc4bc.jpg" data-rh="true" />
   </head>
   <body>
     <div id="root">

@@ -65,7 +65,7 @@ const BlogHub = () => {
       <main>
         {/* Hero */}
         <ParallaxHero
-          src="https://vibe.filesafe.space/1777345871363473576/assets/4506b997-edbb-4bf8-981c-11dbe97372dc.png"
+          src="/images/site/4506b997.webp"
           alt="Northern California homeowner resources and blog"
           overlayClass="bg-slate-900/80"
           className="min-h-[60vh]"

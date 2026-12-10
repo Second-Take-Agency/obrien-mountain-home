@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { services } from '@/data/services';
 import { homeFaqs, buildFaqSchema } from '@/data/pageFaqs';
 import SEO from '@/components/SEO';
+import { BUSINESS_SCHEMA } from '@/data/business';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ServiceCard from '@/components/ServiceCard';
@@ -22,87 +23,20 @@ import LazySection from '@/components/LazySection';
 import { AnimatedSection, StaggeredGrid } from '@/components/AnimatedSection';
 import { useParallax } from '@/hooks/useParallax';
 import { ArrowRight, CheckCircle2, Flame, Hammer, Shield, Phone, Calendar, Tag, Star, DollarSign, ClipboardCheck } from 'lucide-react';
-const HERO_BG = "https://vibe.filesafe.space/1777345871363473576/assets/c1315190-a555-4031-ac6a-4a9b551f2b09.png";
+const HERO_BG = "/images/site/c1315190.webp";
 // First frame of /videos/hero.mp4 — doubles as the hero's LCP paint and the video poster.
 const HERO_POSTER = "/videos/hero-poster.jpg";
 const FOUNDER_IMG = "/images/team.jpg";
 // Homepage service card order: siding and decking lead, fire hardening last.
 const HOME_SERVICE_ORDER = ["residential-siding", "commercial-siding", "decking", "fire-hardening"];
-const OPTIN_BG = "https://vibe.filesafe.space/1777345871363473576/assets/ae7de53d-c036-4874-96ab-b5aa446004c4.png";
+const OPTIN_BG = "/images/site/ae7de53d.webp";
 
 // ── Homepage Structured Data ──────────────────────────────────────────────────
-// Canonical off-site profiles. The cid value is the Google Business Profile's CID
-// (0xb30ee963e67cd2db, taken from the listing's own Maps URL) — this is what ties the
-// site to the listing for entity disambiguation.
-const GBP_URL = "https://maps.google.com/?cid=12902506597741023963";
-const FACEBOOK_URL = "https://www.facebook.com/obrienmountainhome";
-
-// Four JSON-LD blocks: LocalBusiness entity, FAQPage (for AI Overviews),
-// Organization (with sameAs for entity disambiguation), WebSite.
-const LOCAL_BUSINESS_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "O'Brien Mountain Home",
-  "image": HERO_BG,
-  "telephone": "+15309997495",
-  "email": "admin@obrienmountainhome.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "1308 Court St",
-    "addressLocality": "Redding",
-    "addressRegion": "CA",
-    "postalCode": "96001",
-    "addressCountry": "US"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    // Matches the Google Business Profile pin exactly; the previous value was ~205m off.
-    "latitude": 40.5848753,
-    "longitude": -122.3966021
-  },
-  "url": "https://obrienmountainhome.com",
-  "priceRange": "$$",
-  "hasMap": GBP_URL,
-  "sameAs": [FACEBOOK_URL, GBP_URL],
-  // The Google Business Profile is listed under this name; declaring it as an
-  // alternateName ties the two identities together instead of leaving them unrelated.
-  "alternateName": "Obrien Mountain Home Decking and Siding",
-  // Google Business Profile primary category.
-  "additionalType": "https://en.wikipedia.org/wiki/Siding_(construction)",
-  // GBP hours: 9 AM-6 PM, seven days a week.
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      "opens": "09:00",
-      "closes": "18:00"
-    }
-  ],
-  "areaServed": ["Redding", "Red Bluff", "Chico", "Oroville", "Paradise", "Magalia", "Mount Shasta", "Northern California"]
-};
+// The business entity (GeneralContractor with address, hours, sameAs) lives in
+// src/data/business.ts so every page describes the same business.
 
 // Built from the same homeFaqs the visible FAQ section renders.
 const FAQ_PAGE_SCHEMA = buildFaqSchema(homeFaqs);
-
-const ORGANIZATION_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "O'Brien Mountain Home",
-  "url": "https://obrienmountainhome.com",
-  "telephone": "+15309997495",
-  "email": "admin@obrienmountainhome.com",
-  "logo": "https://vibe.filesafe.space/1777345871363473576/assets/99cdc4bc-0ac2-4dd1-b0b7-0cc82cf49e32.png",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "1308 Court St",
-    "addressLocality": "Redding",
-    "addressRegion": "CA",
-    "postalCode": "96001",
-    "addressCountry": "US"
-  },
-  "alternateName": "Obrien Mountain Home Decking and Siding",
-  "sameAs": [FACEBOOK_URL, GBP_URL]
-};
 
 const WEBSITE_SCHEMA = {
   "@context": "https://schema.org",
@@ -116,7 +50,7 @@ const WEBSITE_SCHEMA = {
      search results route. */
 };
 
-const homepageSchemas = [LOCAL_BUSINESS_SCHEMA, FAQ_PAGE_SCHEMA, ORGANIZATION_SCHEMA, WEBSITE_SCHEMA];
+const homepageSchemas = [BUSINESS_SCHEMA, FAQ_PAGE_SCHEMA, WEBSITE_SCHEMA];
 
 // The 5.7 MB hero clip only loads on tablet/desktop widths with no data-saver and
 // no reduced-motion preference. On phones the poster frame alone is the hero:
@@ -133,12 +67,17 @@ const shouldPlayHeroVideo = () => {
 
 const Index = () => {
   const heroVideoRef = useParallax<HTMLVideoElement>(0.35);
-  const [playHeroVideo] = useState(shouldPlayHeroVideo);
+  // Decided after mount, not during render: the prerendered HTML has no video
+  // source, and the first client render must match it for hydration.
+  const [playHeroVideo, setPlayHeroVideo] = useState(false);
+  React.useEffect(() => { setPlayHeroVideo(shouldPlayHeroVideo()); }, []);
 
   // Respect prefers-reduced-motion: hold on the poster frame instead of looping video.
   React.useEffect(() => {
     const el = heroVideoRef.current;
     if (!el || !playHeroVideo) return;
+    // The <source> was added after mount, so tell the element to pick it up.
+    el.load();
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const apply = () => {
       if (mq.matches) el.pause();

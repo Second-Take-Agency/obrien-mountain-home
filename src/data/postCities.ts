@@ -1,4 +1,4 @@
-import { BlogPost } from './blogs';
+import type { BlogSummary } from './blogIndex';
 import { locations } from './locations';
 
 /**
@@ -40,11 +40,11 @@ const mentions = (postSlug: string, stem: string): boolean =>
   new RegExp(`(^|-)${stem}(-|$)`).test(postSlug);
 
 /** The location slugs a post should appear under. Explicit tag wins. */
-export const getPostCities = (post: BlogPost): string[] => {
+export const getPostCities = (post: BlogSummary): string[] => {
   if (post.cities?.length) return post.cities;
   return MATCHERS.filter(m => mentions(post.slug, m.stem)).map(m => m.slug);
 };
 
 /** Whether a post belongs on a given location page. */
-export const postCoversCity = (post: BlogPost, citySlug: string): boolean =>
+export const postCoversCity = (post: BlogSummary, citySlug: string): boolean =>
   getPostCities(post).includes(citySlug);

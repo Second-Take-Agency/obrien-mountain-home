@@ -9,13 +9,13 @@ import { Writable } from 'node:stream';
 import { AppProviders, AppRoutes } from './App';
 import { services } from './data/services';
 import { locations } from './data/locations';
-import { blogs } from './data/blogs';
+import { blogIndex as blogs } from './data/blogIndex';
 import { portfolioProjects } from './data/portfolio';
 
 export function listRoutes(): string[] {
   const statics = [
     '/', '/about', '/blog', '/portfolio', '/services', '/locations', '/contact',
-    '/resources', '/fire-hardening-checklist', '/privacy-policy', '/terms',
+    '/resources', '/redding-deck-permit-guide', '/fire-hardening-checklist', '/privacy-policy', '/terms',
   ];
   return [
     ...statics,

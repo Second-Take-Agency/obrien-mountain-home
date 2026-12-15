@@ -399,11 +399,11 @@ const Index = () => {
         </LazySection>
 
         {/* ─── Latest Blog Posts (auto-updates as posts publish) ─── */}
-        <LazySection minHeight="400px">
-          <React.Suspense fallback={null}>
-            <LatestBlogSection limit={3} />
-          </React.Suspense>
-        </LazySection>
+        {/* Not in LazySection: that only mounts on scroll, so the prerendered HTML had no
+            links to the newest posts. The post list is a ~20 KB summary now (virtual:blog-index). */}
+        <React.Suspense fallback={null}>
+          <LatestBlogSection limit={3} />
+        </React.Suspense>
 
         {/* ─── FAQ ─── */}
         {/* Not wrapped in LazySection: that only mounts on scroll, so crawlers and audits

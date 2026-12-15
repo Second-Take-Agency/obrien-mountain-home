@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import GoogleReviews from '@/components/GoogleReviews';
 import { locations } from '@/data/locations';
 import { services } from '@/data/services';
-import { blogs } from '@/data/blogs';
+import { blogIndex as blogs } from '@/data/blogIndex';
 import { postCoversCity } from '@/data/postCities';
 import ServiceCard from '@/components/ServiceCard';
 import PromotionsSection from '@/components/PromotionsSection';

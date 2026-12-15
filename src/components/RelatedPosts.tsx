@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { blogs } from '@/data/blogs';
+import { blogIndex as blogs } from '@/data/blogIndex';
 import { AnimatedSection } from '@/components/AnimatedSection';
 
 interface RelatedPostsProps {
@@ -12,9 +12,8 @@ interface RelatedPostsProps {
 /**
  * "From Our Blog" strip for the service pages.
  *
- * This lives in its own component so the pages can import it lazily. Importing
- * `@/data/blogs` at module scope pulled the 233 KB blog chunk — the full body text of
- * every post — into each service page's critical bundle just to render two card titles.
+ * Reads the post summaries (`@/data/blogIndex`), not `@/data/blogs`: the full file
+ * holds the body text of every post (~540 KB) and only a blog post page needs that.
  */
 const RelatedPosts = ({ category, limit = 2 }: RelatedPostsProps) => {
   const posts = blogs.filter(b => b.category === category).slice(0, limit);

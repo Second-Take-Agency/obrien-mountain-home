@@ -13,6 +13,8 @@ import { BUSINESS, ADDRESS_ONE_LINE, BUSINESS_ID } from '@/data/business';
 // chunk off this page.
 
 type Guide = { slug: string; title: string };
+/** Blog slugs link to /blog/<slug>; a value starting with "/" is a standalone page. */
+const guideHref = (slug: string) => (slug.startsWith('/') ? slug : `/blog/${slug}`);
 
 const sections: { id: string; title: string; icon: React.ElementType; intro: string; guides: Guide[] }[] = [
   {
@@ -21,6 +23,7 @@ const sections: { id: string; title: string; icon: React.ElementType; intro: str
     icon: Hammer,
     intro: "Costs, materials, permits and upkeep for decks in Redding and the North State.",
     guides: [
+      { slug: "/redding-deck-permit-guide", title: "Redding deck permit guide: when you need one" },
       { slug: "redding-ca-composite-deck-costs-2026-pricing-guide", title: "Redding composite deck costs: 2026 pricing guide" },
       { slug: "redding-ca-deck-repair-replacement-costs", title: "Deck repair or replacement? Costs and choices" },
       { slug: "best-decking-materials-for-redding-heat", title: "Best decking materials for Redding heat" },
@@ -99,7 +102,7 @@ const collectionSchema = {
   "name": "Homeowner Resources: Decks, Siding and Wildfire Hardening",
   "url": `${BUSINESS.url}/resources`,
   "publisher": { "@id": BUSINESS_ID },
-  "hasPart": sections.flatMap(s => s.guides.map(g => ({ "@type": "Article", "headline": g.title, "url": `${BUSINESS.url}/blog/${g.slug}` }))),
+  "hasPart": sections.flatMap(s => s.guides.map(g => ({ "@type": "Article", "headline": g.title, "url": `${BUSINESS.url}${guideHref(g.slug)}` }))),
 };
 
 const Resources = () => (
@@ -154,7 +157,7 @@ const Resources = () => (
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {s.guides.map(g => (
                 <li key={g.slug}>
-                  <Link to={`/blog/${g.slug}`} className="block h-full rounded-xl border border-slate-200 bg-white px-5 py-4 font-medium text-slate-800 hover:border-primary hover:text-primary transition-colors">
+                  <Link to={guideHref(g.slug)} className="block h-full rounded-xl border border-slate-200 bg-white px-5 py-4 font-medium text-slate-800 hover:border-primary hover:text-primary transition-colors">
                     {g.title} →
                   </Link>
                 </li>

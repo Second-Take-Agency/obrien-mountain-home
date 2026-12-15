@@ -99,6 +99,14 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  /* The closed mobile menu sits just off the right edge (translate-x-full), which
+     made every page twice as wide on phones and scroll sideways. `clip` cuts the
+     overflow without creating a scroll container, so the sticky header still works. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-background text-foreground;
   }
@@ -116,8 +124,11 @@ All colors MUST be HSL.
   }
 }
 
+/* Fill mode "backwards", not "both": holding the end state left a transform on this
+   wrapper, which turns it into the frame for position: fixed, so the fixed header
+   scrolled away with the page instead of staying on top. */
 .page-transition {
-  animation: page-fade-in 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  animation: page-fade-in 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
 }
 
 /* ─── Scroll-reveal animations ─── */

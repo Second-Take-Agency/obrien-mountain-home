@@ -55,6 +55,7 @@ const deckProcess = [
 // Deck guides already on the blog, linked from here so the page and the posts
 // support each other.
 const deckGuides = [
+  { slug: "/redding-deck-permit-guide", title: "Redding deck permit guide" },
   { slug: "redding-ca-composite-deck-costs-2026-pricing-guide", title: "Redding composite deck costs: 2026 pricing guide" },
   { slug: "redding-ca-deck-repair-replacement-costs", title: "Deck repair or replacement? Costs and choices" },
   { slug: "best-decking-materials-for-redding-heat", title: "Best decking materials for Redding heat" },
@@ -460,7 +461,7 @@ const CustomDecks = () => {
               {deckGuides.map((g) => (
                 <li key={g.slug}>
                   <Link
-                    to={`/blog/${g.slug}`}
+                    to={g.slug.startsWith('/') ? g.slug : `/blog/${g.slug}`}
                     className="block h-full rounded-xl border border-slate-200 px-5 py-4 font-medium text-slate-800 hover:border-primary hover:text-primary transition-colors"
                   >
                     {g.title} →

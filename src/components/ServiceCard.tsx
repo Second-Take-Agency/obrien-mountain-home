@@ -1,10 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck, Hammer, Home, Building2 } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Hammer, Home, Building2, type LucideIcon } from 'lucide-react';
 import { Service } from '@/data/services';
 import { Button } from '@/components/ui/button';
+import { fetchPriority } from '@/lib/fetchPriority';
 
-const iconMap: Record<string, any> = {
+const iconMap: Record<string, LucideIcon> = {
   ShieldCheck,
   Hammer,
   Home,
@@ -29,7 +30,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
           width="640"
           height="384"
           decoding="async"
-          fetchPriority="low"
+          {...fetchPriority("low")}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         <div className="absolute bottom-4 left-4">

@@ -140,8 +140,10 @@ const Header = () => {
       {/* Mobile Menu */}
       <div
         className={cn(
-          'fixed inset-0 z-40 bg-white transform transition-transform duration-300 lg:hidden',
-          isOpen ? 'translate-x-0' : 'translate-x-full'
+          'fixed inset-0 z-40 bg-white transform transition-[transform,visibility] duration-300 lg:hidden',
+          // `invisible` when closed keeps the off-screen menu out of the tab order
+          // and away from screen readers; the visibility transition lets it slide out first.
+          isOpen ? 'translate-x-0 visible' : 'translate-x-full invisible'
         )}
       >
         <div className="flex flex-col h-full pt-20 pb-8 px-6 overflow-y-auto">

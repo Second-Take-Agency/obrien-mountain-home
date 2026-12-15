@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { blogs, formatReadTime } from '@/data/blogs';
+import { blogIndex as blogs, formatReadTime } from '@/data/blogIndex';
 import { AnimatedSection, StaggeredGrid } from '@/components/AnimatedSection';
 import { Calendar, Clock, ArrowRight } from 'lucide-react';
 

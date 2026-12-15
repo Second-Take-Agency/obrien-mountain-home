@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
-import { blogs, formatReadTime } from '@/data/blogs';
+import { blogIndex as blogs, formatReadTime } from '@/data/blogIndex';
 import FAQ from '@/components/FAQ';
 import { blogFaqs, buildFaqSchema } from '@/data/pageFaqs';
 import { AnimatedSection, StaggeredGrid } from '@/components/AnimatedSection';

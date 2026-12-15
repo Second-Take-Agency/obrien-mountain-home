@@ -1,5 +1,6 @@
 import React from 'react';
 import { useParallax } from '@/hooks/useParallax';
+import { fetchPriority } from '@/lib/fetchPriority';
 
 interface ParallaxHeroProps {
   /** Image URL for the hero background */
@@ -54,7 +55,7 @@ const ParallaxHero = ({
            */
           className="w-full h-full object-cover scale-110 origin-center will-change-transform"
           loading="eager"
-          fetchPriority="high"
+          {...fetchPriority("high")}
         />
         {/* Primary directional overlay */}
         <div className={`absolute inset-0 ${overlayClass}`} />

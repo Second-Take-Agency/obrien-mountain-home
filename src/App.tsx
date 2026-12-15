@@ -29,6 +29,7 @@ const LocationPage = lazy(() => import("./pages/LocationPage"));
 const LocationsHub = lazy(() => import("./pages/Locations"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Resources = lazy(() => import("./pages/Resources"));
+const ReddingDeckPermitGuide = lazy(() => import("./pages/ReddingDeckPermitGuide"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const Terms = lazy(() => import("./pages/Terms"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -77,6 +78,7 @@ export const AppRoutes = () => (
                 {/* Support */}
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/resources" element={<Resources />} />
+                <Route path="/redding-deck-permit-guide" element={<ReddingDeckPermitGuide />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/terms" element={<Terms />} />
                 {/* Catch-all */}
